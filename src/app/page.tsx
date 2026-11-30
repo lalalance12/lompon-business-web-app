@@ -123,12 +123,13 @@ export default function HomePage() {
 
       {/* 1. What it's used for */}
       <section id="uses" aria-labelledby="uses-heading" className="page-gutter page-width scroll-mt-24 pb-24 md:pb-32">
-        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 md:mb-14" />
+        {/* Follows the intro on the same ground, so a rule marks where the new section starts */}
+        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 border-t border-border pt-16 md:mb-14 md:pt-24" />
         <UseCaseExplorer uses={explorerUses} />
       </section>
 
       {/* Scroll scene: sorted by size */}
-      <div className="bg-limewash">
+      <div className="band">
         <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
       </div>
 
@@ -219,7 +220,7 @@ export default function HomePage() {
       </section>
 
       {/* Projects */}
-      <section className="bg-limewash py-24 md:py-32">
+      <section className="band py-24 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
             title="Recent jobs"

@@ -102,7 +102,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="bg-limewash py-24 md:py-36">
+      <section className="band py-24 md:py-36">
         <div className="page-gutter page-width">
           <SectionHeading title="Who you will meet" className="mb-12" />
           <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-3">

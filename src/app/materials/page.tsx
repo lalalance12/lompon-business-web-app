@@ -77,7 +77,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* By the sack */}
-      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 bg-limewash py-24 md:py-32">
+      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 band py-24 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
             id="sacks-heading"

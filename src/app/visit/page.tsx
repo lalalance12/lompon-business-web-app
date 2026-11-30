@@ -94,7 +94,7 @@ export default function VisitPage() {
         </div>
       </section>
 
-      <section id="inquiry" className="scroll-mt-24 bg-limewash py-24 md:py-32">
+      <section id="inquiry" className="scroll-mt-24 band py-24 md:py-32">
         <div className="page-gutter page-width grid gap-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
             <h2 className="type-h2">Order, ask for a quote, or book a delivery</h2>

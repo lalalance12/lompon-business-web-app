@@ -116,7 +116,7 @@ export default function PricesPage() {
       </section>
 
       {/* By the sack */}
-      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 bg-limewash py-20 md:py-28">
+      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 band py-20 md:py-28">
         <div className="page-gutter page-width">
           <SectionHeading
             id="sacks-heading"
@@ -206,7 +206,7 @@ export default function PricesPage() {
           id="estimate-heading"
           title="Estimate your order"
           body="Pick a product and an amount. Add delivery to see how many trips it takes and what it costs, shown apart from the limestone."
-          className="mb-8"
+          className="mb-8 border-t border-border pt-16 md:pt-20"
         />
         <Reveal>
           <Estimator
@@ -220,7 +220,7 @@ export default function PricesPage() {
       </section>
 
       {/* Notes */}
-      <section className="bg-limewash py-20 md:py-24">
+      <section className="band py-20 md:py-24">
         <div className="page-gutter page-width grid gap-10 md:grid-cols-12">
           <h2 className="type-h3 md:col-span-4">Good to know</h2>
           <ul className="space-y-4 md:col-span-8">

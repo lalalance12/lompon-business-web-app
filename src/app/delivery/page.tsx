@@ -79,7 +79,7 @@ export default function DeliveryPage() {
       </section>
 
       {/* Site checklist + area */}
-      <section className="bg-limewash py-24 md:py-32">
+      <section className="band py-24 md:py-32">
         <div className="page-gutter page-width grid gap-14 md:grid-cols-12 md:gap-10">
           <Reveal className="md:col-span-6">
             <h2 className="type-h2">Before the truck arrives</h2>

@@ -35,7 +35,12 @@ export function MediaFrame({
 
   return (
     <div
-      className={cn("group/media absolute inset-0 overflow-hidden bg-cover bg-center", className)}
+      className={cn(
+        "group/media absolute inset-0 overflow-hidden bg-cover bg-center",
+        // The stone texture sits close to the page colour; a faint inner edge keeps it reading as a picture
+        !media.image && !media.video && "shadow-[inset_0_0_0_1px_rgb(29_36_39/0.1)]",
+        className
+      )}
       style={{ backgroundImage: texture, backgroundColor: tone.base }}
     >
       {media.image && (
