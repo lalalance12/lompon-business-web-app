@@ -101,6 +101,15 @@ export default function VisitPage() {
             <p className="type-lede mt-5 text-silt">
               Tell us what you need, how much, and whether you&apos;ll collect it or want it delivered. We reply within 1–2 working days.
             </p>
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="font-medium">Faster by phone</p>
+              <p className="mt-1 text-sm text-silt">Call during opening hours, or message us on WhatsApp or Viber, same number.</p>
+              <a href={site.contact.phoneHref} className={cta({ tone: "primary", size: "sm", className: "mt-4" })}>
+                <Phone className="size-4" aria-hidden="true" />
+                {site.contact.phone}
+              </a>
+              <SocialLinks className="mt-3" />
+            </div>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <Suspense fallback={<div className="h-[36rem]" aria-hidden="true" />}>

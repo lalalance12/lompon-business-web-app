@@ -46,7 +46,8 @@ type Status = "idle" | "sending" | "sent" | "error"
  * inquiry straight to the yard's inbox. Without one, it falls back to writing
  * the email in the visitor's own mail app.
  *
- * Prefill from links: ?product=<slug>, ?delivery=1
+ * Prefill from links: ?product=<slug>, ?delivery=1, ?qty=<amount in the
+ * product's unit>, ?km=<distance from the yard> (the estimator sends all four).
  */
 export function InquiryForm({ email, groups, formKey }: { email: string; groups: ProductGroup[]; formKey?: string }) {
   const params = useSearchParams()
@@ -63,6 +64,13 @@ export function InquiryForm({ email, groups, formKey }: { email: string; groups:
 
   const chosen = all.find((o) => o.value === product)
   const unit = chosen?.unit ?? "amount"
+
+  // Carried over from the estimator, so nobody types their order twice.
+  const qtyParam = Number(params.get("qty"))
+  const kmParam = Number(params.get("km"))
+  const initialQty = qtyParam > 0 ? qtyParam.toLocaleString("en-PH") : undefined
+  const initialMessage =
+    kmParam > 0 && params.get("delivery") === "1" ? `The site is about ${kmParam.toLocaleString("en-PH")} km from the yard.` : undefined
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -211,6 +219,7 @@ export function InquiryForm({ email, groups, formKey }: { email: string; groups:
             id="quantity"
             name="quantity"
             inputMode="decimal"
+            defaultValue={initialQty}
             placeholder={chosen ? "e.g. 10" : "e.g. 1,000 kg or 20 sacks"}
             className={cn(fieldClass, chosen && "pr-20")}
           />
@@ -280,7 +289,7 @@ export function InquiryForm({ email, groups, formKey }: { email: string; groups:
       </AnimatePresence>
 
       <Field label={<>Anything else <span className="font-normal text-silt">(optional)</span></>} htmlFor="message" className="sm:col-span-2">
-        <Textarea id="message" name="message" rows={4} className={cn(areaClass, "min-h-28")} placeholder="What it's for, sizes, access to the site…" />
+        <Textarea id="message" name="message" rows={4} defaultValue={initialMessage} className={cn(areaClass, "min-h-28")} placeholder="What it's for, sizes, access to the site…" />
       </Field>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-6">

@@ -48,7 +48,8 @@ export default function HomePage() {
     { label: "Limestone fines", value: formatRate(priceList.perKg["limestone-fines"]), unit: "per kg", href: "/prices#bulk" },
     { label: "Crushed gravel", value: formatRate(priceList.perKg.gravel), unit: "per kg", href: "/prices#bulk" },
     { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/prices#bulk" },
-    { label: "Delivery", value: formatPeso(priceList.truck.feePerKm), unit: "per km, paid separately", href: "/prices#delivery" },
+    // The per-km truck fee reads best inside a whole quote, so the grid leads with what every order gets.
+    { label: "Loading at the yard", value: "Free", unit: "delivery priced by distance", href: "/prices#delivery" },
   ]
 
   const recent = projects.slice(0, 3)

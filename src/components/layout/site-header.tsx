@@ -76,17 +76,21 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Most orders start with a phone call, so the number is one tap away at every width:
+              "Call" on phones, the icon alone beside the full nav, the full label on wide screens. */}
           <a
             href={site.contact.phoneHref}
+            aria-label="Call the yard"
             className={cn(
-              "press hidden h-11 items-center gap-2 rounded-full border px-5 text-[0.9375rem] xl:inline-flex",
+              "press inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-[0.9375rem] lg:w-11 lg:px-0 xl:w-auto xl:px-5",
               isOverMedia
                 ? "border-limewash/40 hover:bg-limewash hover:text-slate"
                 : "border-slate/25 hover:bg-slate hover:text-limewash"
             )}
           >
             <Phone className="size-4" aria-hidden="true" />
-            Call the yard
+            <span className="lg:hidden">Call</span>
+            <span className="hidden xl:inline">Call the yard</span>
           </a>
 
           <Sheet>
