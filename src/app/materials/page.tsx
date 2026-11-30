@@ -11,9 +11,10 @@ import { DumpTruck } from "@/components/materials/dump-truck"
 import { cta } from "@/lib/cta"
 
 export const metadata: Metadata = {
-  title: "Kilos and sacks",
+  title: "Limestone, gravel, boulders and cooked lime",
   description:
-    "Limestone fines, grits, coarse, pebbles and crushed gravel by the kilo, boulders by the cubic metre, and cooked limestone by the sack. Pick up at the yard or have it delivered by dump truck.",
+    "Limestone fines, grits, coarse, pebbles and crushed gravel by the kilo, boulders by the cubic metre, and cooked limestone (quicklime) by the sack. From our quarry in Manolo Fortich, Bukidnon.",
+  alternates: { canonical: "/materials" },
 }
 
 export default function MaterialsPage() {

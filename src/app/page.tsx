@@ -48,7 +48,8 @@ export default function HomePage() {
     { label: "Limestone fines", value: formatRate(priceList.perKg["limestone-fines"]), unit: "per kg", href: "/prices#bulk" },
     { label: "Crushed gravel", value: formatRate(priceList.perKg.gravel), unit: "per kg", href: "/prices#bulk" },
     { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/prices#bulk" },
-    { label: "Delivery", value: formatPeso(priceList.truck.feePerKm), unit: "per km, paid separately", href: "/prices#delivery" },
+    // The per-km truck fee reads best inside a whole quote, so the grid leads with what every order gets.
+    { label: "Loading at the yard", value: "Free", unit: "delivery priced by distance", href: "/prices#delivery" },
   ]
 
   const recent = projects.slice(0, 3)
@@ -56,7 +57,13 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": `${site.url}/#business`,
     name: site.name,
+    alternateName: site.shortName,
+    image: `${site.url}/opengraph-image`,
+    logo: `${site.url}/icon.svg`,
+    priceRange: "₱",
+    areaServed: { "@type": "Place", name: "Mindanao, Philippines" },
     description: site.description,
     url: site.url,
     telephone: site.contact.phone,
@@ -72,6 +79,12 @@ export default function HomePage() {
     geo: { "@type": "GeoCoordinates", latitude: site.locations[0].lat, longitude: site.locations[0].lng },
     hasMap: site.contact.directionsUrl,
     foundingDate: String(site.established),
+    sameAs: site.channels.filter((c) => c.key === "facebook" && c.href).map((c) => c.href),
+    makesOffer: [...bulkMaterials, ...sackMaterials].map((m) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Product", name: m.name, description: m.summary },
+      ...(unitPrice(m.slug) ? { price: unitPrice(m.slug)!.amount, priceCurrency: "PHP" } : {}),
+    })),
   }
 
   return (

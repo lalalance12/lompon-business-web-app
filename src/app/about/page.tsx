@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { site } from "@/content/site"
 import Link from "next/link"
 import { image, video } from "@/lib/media"
 import { about } from "@/content/about"
@@ -7,8 +8,9 @@ import { MediaFrame } from "@/components/media/media-frame"
 import { SectionHeading } from "@/components/shared/section-heading"
 
 export const metadata: Metadata = {
-  title: "About",
-  description: about.lede,
+  title: "About us",
+  description: `A family-run limestone quarry in Manolo Fortich, Bukidnon, since ${site.established}. ${about.lede}`,
+  alternates: { canonical: "/about" },
 }
 
 export default function AboutPage() {
