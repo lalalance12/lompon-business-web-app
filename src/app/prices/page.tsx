@@ -31,20 +31,20 @@ export default function PricesPage() {
     <>
       <PageIntro
         title="Price list"
-        lede="General prices for everything we sell, and what delivery costs. The limestone and the delivery are paid for separately. Use the estimator at the bottom to add it up."
+        lede="General prices for everything we sell, and what delivery costs. The limestone and the delivery are paid for separately. Add up an order below, or scroll on for the full tables."
       >
         <p className="mt-6 text-sm text-silt">Prices updated {priceList.updated}. All amounts in Philippine pesos.</p>
         <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
           {[
+            { href: "#estimate", label: "Estimate an order" },
             { href: "#bulk", label: "By the kilo" },
             { href: "#sacks", label: "By the sack" },
             { href: "#delivery", label: "Delivery fees" },
-            { href: "#estimate", label: "Estimate an order" },
           ].map((l, i) => (
             <a
               key={l.href}
               href={l.href}
-              className={cta({ tone: i === 3 ? "accent" : "outline", size: "sm" })}
+              className={cta({ tone: i === 0 ? "accent" : "outline", size: "sm" })}
             >
               {l.label}
             </a>
@@ -52,13 +52,32 @@ export default function PricesPage() {
         </nav>
       </PageIntro>
 
+      {/* Estimator first: it answers "what will my order cost?", the question most visitors arrive with */}
+      <section id="estimate" aria-labelledby="estimate-heading" className="page-gutter page-width scroll-mt-24 pb-20 md:pb-28">
+        <SectionHeading
+          id="estimate-heading"
+          title="Estimate your order"
+          body="Pick a product and an amount. Add delivery to see how many trips it takes and what it costs, shown apart from the limestone."
+          className="mb-8"
+        />
+        <Reveal>
+          <Estimator
+            products={materials.map((m) => ({
+              slug: m.slug,
+              name: m.name,
+              sackKg: m.sackKg,
+            }))}
+          />
+        </Reveal>
+      </section>
+
       {/* By the kilo */}
       <section id="bulk" aria-labelledby="bulk-heading" className="page-gutter page-width scroll-mt-24 pb-20 md:pb-28">
         <SectionHeading
           id="bulk-heading"
           title="By the kilo"
           body={`Loaded onto your truck at the yard. Boulders are sold by the cubic metre. A full ${truck.cubicMetres} m³ truck is shown for comparison; delivery is charged separately.`}
-          className="mb-8"
+          className="mb-8 border-t border-border pt-16 md:pt-20"
         />
         <div className="overflow-x-auto overflow-y-hidden">
           <table className="w-full md:min-w-[40rem]">
@@ -198,25 +217,6 @@ export default function PricesPage() {
             </p>
           </div>
         </div>
-      </section>
-
-      {/* Estimator */}
-      <section id="estimate" aria-labelledby="estimate-heading" className="page-gutter page-width scroll-mt-24 pb-20 md:pb-28">
-        <SectionHeading
-          id="estimate-heading"
-          title="Estimate your order"
-          body="Pick a product and an amount. Add delivery to see how many trips it takes and what it costs, shown apart from the limestone."
-          className="mb-8 border-t border-border pt-16 md:pt-20"
-        />
-        <Reveal>
-          <Estimator
-            products={materials.map((m) => ({
-              slug: m.slug,
-              name: m.name,
-              sackKg: m.sackKg,
-            }))}
-          />
-        </Reveal>
       </section>
 
       {/* Notes */}

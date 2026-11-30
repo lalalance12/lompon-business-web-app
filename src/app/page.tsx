@@ -121,19 +121,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1. What it's used for */}
-      <section id="uses" aria-labelledby="uses-heading" className="page-gutter page-width scroll-mt-24 pb-24 md:pb-32">
-        {/* Follows the intro on the same ground, so a rule marks where the new section starts */}
-        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 border-t border-border pt-16 md:mb-14 md:pt-24" />
-        <UseCaseExplorer uses={explorerUses} />
+      {/* What it costs, straight after the intro: the first thing buyers look for */}
+      <section id="prices" aria-labelledby="prices-heading" className="band scroll-mt-24 py-24 md:py-32">
+        <div className="page-gutter page-width">
+          <SectionHeading
+            id="prices-heading"
+            title={pricesTeaser.title}
+            body={pricesTeaser.body}
+            link={{ href: "/prices", label: "Full price list" }}
+            className="mb-12"
+          />
+          <RevealGroup className="grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
+            {highlights.map((h) => (
+              <RevealItem key={h.label} className="bg-chalk">
+                <Link href={h.href} className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-loader md:p-8">
+                  <span className="text-silt group-hover:text-slate">{h.label}</span>
+                  <span className="type-figure mt-6 text-5xl">{h.value}</span>
+                  <span className="mt-1 text-sm text-silt group-hover:text-slate">{h.unit}</span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+          <Reveal className="mt-10 flex flex-wrap items-center gap-3">
+            <Link href="/prices#estimate" className={cta({ tone: "primary", size: "md" })}>
+              Estimate my order
+            </Link>
+            <p className="text-sm text-silt">Prices updated {priceList.updated}. A general guide; we confirm before you pay.</p>
+          </Reveal>
+        </div>
       </section>
 
-      {/* Scroll scene: sorted by size */}
-      <div className="band">
-        <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
-      </div>
-
-      {/* 2. How to buy */}
+      {/* How to buy: collect or deliver, straight after the prices */}
       <section id="buy" aria-labelledby="buy-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
         <SectionHeading
           id="buy-heading"
@@ -191,36 +209,19 @@ export default function HomePage() {
       {/* Scroll scene: a delivery from yard to site */}
       <DeliveryJourney title={journey.title} body={journey.body} stages={journey.stages} />
 
-      {/* 3. What it costs */}
-      <section id="prices" aria-labelledby="prices-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
-        <SectionHeading
-          id="prices-heading"
-          title={pricesTeaser.title}
-          body={pricesTeaser.body}
-          link={{ href: "/prices", label: "Full price list" }}
-          className="mb-12"
-        />
-        <RevealGroup className="grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
-          {highlights.map((h) => (
-            <RevealItem key={h.label} className="bg-chalk">
-              <Link href={h.href} className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-loader md:p-8">
-                <span className="text-silt group-hover:text-slate">{h.label}</span>
-                <span className="type-figure mt-6 text-5xl">{h.value}</span>
-                <span className="mt-1 text-sm text-silt group-hover:text-slate">{h.unit}</span>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <Reveal className="mt-10 flex flex-wrap items-center gap-3">
-          <Link href="/prices#estimate" className={cta({ tone: "primary", size: "md" })}>
-            Estimate my order
-          </Link>
-          <p className="text-sm text-silt">Prices updated {priceList.updated}. A general guide; we confirm before you pay.</p>
-        </Reveal>
+      {/* What it's used for: for visitors still working out what their job needs */}
+      <section id="uses" aria-labelledby="uses-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
+        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 md:mb-14" />
+        <UseCaseExplorer uses={explorerUses} />
       </section>
 
+      {/* Scroll scene: sorted by size */}
+      <div className="band">
+        <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
+      </div>
+
       {/* Projects */}
-      <section className="band py-24 md:py-32">
+      <section className="py-24 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
             title="Recent jobs"

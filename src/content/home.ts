@@ -1,6 +1,6 @@
 /**
  * Copy and media slots for the home page. The page reads top to bottom as:
- * what limestone is for → how to buy it → what it costs.
+ * what it costs → how to buy it → what limestone is for.
  * All text is PLACEHOLDER copy — see PLACEHOLDERS.md.
  */
 export const hero = {
