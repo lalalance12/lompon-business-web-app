@@ -1,6 +1,6 @@
 /**
  * Copy and media slots for the home page. The page reads top to bottom as:
- * what limestone is for → how to buy it → what it costs.
+ * what it costs → how to buy it → what limestone is for.
  * All text is PLACEHOLDER copy — see PLACEHOLDERS.md.
  */
 export const hero = {
@@ -29,26 +29,6 @@ export const screening = {
   body: "Quarry stone goes over our screens and comes out sorted, from dust-fine to boulders. You buy exactly the size your job needs.",
 }
 
-/** The two ways the yard sells limestone. */
-export const waysToBuy = [
-  {
-    group: "bulk" as const,
-    title: "By the kilo",
-    body: "Crushed and screened limestone, sold by the kilo, and boulders by the cubic metre. Collect it yourself, or order by the truckload.",
-    href: "/materials#bulk",
-    cta: "See every size",
-    media: "media/home/buy-kilos",
-  },
-  {
-    group: "sack" as const,
-    title: "By the sack",
-    body: "Cooked limestone in 50 kg sacks, bagged at the yard at ₱110 per sack. Fits in any car.",
-    href: "/materials#sacks",
-    cta: "See cooked limestone",
-    media: "media/home/buy-sacks",
-  },
-]
-
 /** The scroll-driven delivery story. A real sequence, so it is numbered. */
 export const journey = {
   title: "From our yard to your site",
@@ -61,8 +41,8 @@ export const journey = {
 }
 
 export const pricesTeaser = {
-  title: "Straight prices, by the kilo",
-  body: "Our general price list is public. The limestone and the delivery are priced separately, so you see what each costs before you call.",
+  title: "Straight prices, by the kilo or the sack",
+  body: "Our general price list is public. Collect at the yard or have it delivered: the limestone and the delivery are priced separately, so you see what each costs before you call.",
 }
 
 export const visitBand = {

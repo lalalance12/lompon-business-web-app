@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { nav, site } from "@/content/site"
+import { site, type NavItem } from "@/content/site"
 import { bulkMaterials } from "@/content/materials"
 import { LogoMark } from "./logo"
 import { cta } from "@/lib/cta"
 import { SocialLinks } from "@/components/shared/social-links"
 
-export function SiteFooter() {
+export function SiteFooter({ nav }: { nav: NavItem[] }) {
   return (
     <footer className="on-slate bg-slate text-limewash">
       <div className="page-gutter page-width pt-20 pb-10 md:pt-28">

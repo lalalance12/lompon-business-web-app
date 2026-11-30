@@ -3,11 +3,12 @@ import { Truck, Warehouse } from "lucide-react"
 import { image, video } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import { site } from "@/content/site"
-import { hero, intro, journey, pricesTeaser, screening, usesSection, visitBand, waysToBuy } from "@/content/home"
+import { hero, intro, journey, pricesTeaser, screening, usesSection, visitBand } from "@/content/home"
 import { bulkMaterials, materials, sackMaterials } from "@/content/materials"
 import { formatPeso, formatRate, priceLabel, priceList, unitPrice } from "@/content/prices"
 import { useCases, jobMedia } from "@/content/uses"
-import { projectMedia, projects } from "@/content/projects"
+import { projectMedia } from "@/content/projects"
+import { readyProjects } from "@/lib/ready"
 import { Hero } from "@/components/home/hero"
 import { UseCaseExplorer } from "@/components/home/use-case-explorer"
 import { ScreeningScene } from "@/components/home/screening-scene"
@@ -40,19 +41,23 @@ export default function HomePage() {
   })
 
   const kiloFrom = Math.min(...Object.values(priceList.perKg))
-  const sackFrom = Math.min(...sackMaterials.map((m) => unitPrice(m.slug)?.amount ?? Infinity))
-  const buyFrom = { bulk: `From ${formatRate(kiloFrom)} per kg`, sack: `${formatPeso(sackFrom)} per sack` }
-  const buyLists = { bulk: bulkMaterials, sack: sackMaterials }
+  const kiloNames = bulkMaterials
+    .filter((m) => unitPrice(m.slug)?.unit === "kg")
+    .map((m) => m.name.toLowerCase())
+    .join(", ")
 
+  // One cell per way of buying (kilo, cubic metre, sack), then what every order gets
+  const sack = sackMaterials[0]
   const highlights = [
-    { label: "Limestone fines", value: formatRate(priceList.perKg["limestone-fines"]), unit: "per kg", href: "/prices#bulk" },
-    { label: "Crushed gravel", value: formatRate(priceList.perKg.gravel), unit: "per kg", href: "/prices#bulk" },
-    { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/prices#bulk" },
+    { label: "By the kilo", value: `From ${formatRate(kiloFrom)}`, unit: `per kg: ${kiloNames}`, href: "/materials#bulk" },
+    { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/materials#boulders" },
+    { label: sack.name, value: formatPeso(unitPrice(sack.slug)?.amount ?? 0), unit: `per ${sack.size}`, href: "/materials#sacks" },
     // The per-km truck fee reads best inside a whole quote, so the grid leads with what every order gets.
     { label: "Loading at the yard", value: "Free", unit: "delivery priced by distance", href: "/prices#delivery" },
   ]
 
-  const recent = projects.slice(0, 3)
+  // Only jobs with real photos; the section is left out until there is one
+  const recent = readyProjects().slice(0, 3)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -121,136 +126,108 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1. What it's used for */}
-      <section id="uses" aria-labelledby="uses-heading" className="page-gutter page-width scroll-mt-24 pb-24 md:pb-32">
-        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 md:mb-14" />
-        <UseCaseExplorer uses={explorerUses} />
-      </section>
+      {/* What it costs and how to get it, straight after the intro: the first things buyers look for.
+          One band answers both, so the page stays short. */}
+      <section id="prices" aria-labelledby="prices-heading" className="band scroll-mt-24 py-24 md:py-32">
+        <div className="page-gutter page-width">
+          <SectionHeading
+            id="prices-heading"
+            title={pricesTeaser.title}
+            body={pricesTeaser.body}
+            link={{ href: "/prices", label: "Full price list" }}
+            className="mb-12"
+          />
+          <RevealGroup className="grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
+            {highlights.map((h) => (
+              <RevealItem key={h.label} className="bg-chalk">
+                <Link href={h.href} className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-loader md:p-8">
+                  <span className="text-silt group-hover:text-slate">{h.label}</span>
+                  <span className="type-figure mt-6 text-5xl">{h.value}</span>
+                  <span className="mt-1 text-sm text-silt group-hover:text-slate">{h.unit}</span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
 
-      {/* Scroll scene: sorted by size */}
-      <div className="bg-limewash">
-        <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
-      </div>
-
-      {/* 2. How to buy */}
-      <section id="buy" aria-labelledby="buy-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
-        <SectionHeading
-          id="buy-heading"
-          title="How to buy"
-          body="Two ways to buy, two ways to get it home. Collect from the yard with your own truck, or book one of ours."
-          className="mb-12 md:mb-16"
-        />
-        <RevealGroup className="grid gap-x-6 gap-y-14 md:grid-cols-2" stagger={0.08}>
-          {waysToBuy.map((way) => (
-            <RevealItem key={way.title} className="flex">
-              <MediaCard
-                href={way.href}
-                media={image(way.media)}
-                alt={way.title}
-                tone={byMaterial(way.group === "bulk" ? "gravel" : "cooked-limestone").tone}
-                badge={buyFrom[way.group]}
-                title={way.title}
-                titleSize="h2"
-                description={way.body}
-                lines={2}
-                cta={way.cta}
-              >
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {buyLists[way.group].map((m) => (
-                    <li key={m.slug} className="rounded-full border border-border px-3 py-1 text-sm text-silt">
-                      {m.name}
-                    </li>
-                  ))}
-                </ul>
-              </MediaCard>
+          {/* How to get it home */}
+          <RevealGroup as="div" className="mt-12 grid gap-8 sm:grid-cols-2" stagger={0.06}>
+            <RevealItem as="div" className="flex gap-4">
+              <Warehouse className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg">Pick up at the yard</h3>
+                <p className="mt-1 text-silt">Drive in during opening hours with your own truck or car. We load it for free.</p>
+              </div>
             </RevealItem>
-          ))}
-        </RevealGroup>
+            <RevealItem as="div" className="flex gap-4">
+              <Truck className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg">Delivery by dump truck</h3>
+                <p className="mt-1 text-silt">
+                  A separate service, paid apart from the limestone: {formatPeso(priceList.truck.feePerKm)} per km, up to {priceList.truck.cubicMetres} m³ a trip. Watch a load go from our yard to a site just below.
+                </p>
+              </div>
+            </RevealItem>
+          </RevealGroup>
 
-        <RevealGroup as="div" className="mt-16 grid gap-4 border-t border-border pt-10 sm:grid-cols-2" stagger={0.06}>
-          <RevealItem as="div" className="flex gap-4">
-            <Warehouse className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
-            <div>
-              <h3 className="text-lg">Pick up at the yard</h3>
-              <p className="mt-1 text-silt">Drive in during opening hours. We load your truck for free.</p>
-            </div>
-          </RevealItem>
-          <RevealItem as="div" className="flex gap-4">
-            <Truck className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
-            <div>
-              <h3 className="text-lg">Delivery by dump truck</h3>
-              <p className="mt-1 text-silt">
-                A separate service, paid apart from the limestone: {formatPeso(priceList.truck.feePerKm)} per km, up to {priceList.truck.cubicMetres} m³ a trip. Watch a load go from our yard to a site just below.
-              </p>
-            </div>
-          </RevealItem>
-        </RevealGroup>
+          <Reveal className="mt-12 flex flex-wrap items-center gap-3">
+            <Link href="/prices#estimate" className={cta({ tone: "primary", size: "md" })}>
+              Estimate my order
+            </Link>
+            <p className="text-sm text-silt">Prices updated {priceList.updated}. A general guide; we confirm before you pay.</p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Scroll scene: a delivery from yard to site */}
       <DeliveryJourney title={journey.title} body={journey.body} stages={journey.stages} />
 
-      {/* 3. What it costs */}
-      <section id="prices" aria-labelledby="prices-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
-        <SectionHeading
-          id="prices-heading"
-          title={pricesTeaser.title}
-          body={pricesTeaser.body}
-          link={{ href: "/prices", label: "Full price list" }}
-          className="mb-12"
-        />
-        <RevealGroup className="grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
-          {highlights.map((h) => (
-            <RevealItem key={h.label} className="bg-chalk">
-              <Link href={h.href} className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-loader md:p-8">
-                <span className="text-silt group-hover:text-slate">{h.label}</span>
-                <span className="type-figure mt-6 text-5xl">{h.value}</span>
-                <span className="mt-1 text-sm text-silt group-hover:text-slate">{h.unit}</span>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <Reveal className="mt-10 flex flex-wrap items-center gap-3">
-          <Link href="/prices#estimate" className={cta({ tone: "primary", size: "md" })}>
-            Estimate my order
-          </Link>
-          <p className="text-sm text-silt">Prices updated {priceList.updated}. A general guide; we confirm before you pay.</p>
-        </Reveal>
+      {/* What it's used for: for visitors still working out what their job needs */}
+      <section id="uses" aria-labelledby="uses-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
+        <SectionHeading id="uses-heading" title={usesSection.title} body={usesSection.body} className="mb-10 md:mb-14" />
+        <UseCaseExplorer uses={explorerUses} />
       </section>
 
+      {/* Scroll scene: sorted by size. Phones get one scene (the delivery journey) to keep the page short. */}
+      <div className="band max-md:hidden">
+        <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
+      </div>
+
       {/* Projects */}
-      <section className="bg-limewash py-24 md:py-32">
-        <div className="page-gutter page-width">
-          <SectionHeading
-            title="Recent jobs"
-            body="Roads, riverbanks, filled lots and farms supplied from our yard."
-            link={{ href: "/projects", label: "All projects" }}
-            className="mb-12 md:mb-16"
-          />
-          <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-12" stagger={0.07}>
-            {recent.map((p, i) => {
-              const material = byMaterial(p.materialSlug)
-              return (
-                <RevealItem
-                  key={p.slug}
-                  className={cn(i === 0 ? "md:col-span-7 md:row-span-2" : "md:col-span-5", "flex flex-col")}
-                >
-                  <MediaCard
-                    href={`/projects#${p.slug}`}
-                    media={image(projectMedia(p.slug, 1))}
-                    alt={p.title}
-                    tone={material.tone}
-                    frameClassName={i === 0 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}
-                    title={p.title}
-                    description={`${p.quantity} of ${material.name.toLowerCase()}`}
-                    lines={1}
-                  />
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </div>
-      </section>
+      {/* On phones the screening band above is hidden, so a rule marks the start instead */}
+      {recent.length > 0 && (
+        <section className="pb-24 max-md:pt-0 md:py-32">
+          <div className="page-gutter page-width">
+            <SectionHeading
+              title="Recent jobs"
+              body="Roads, riverbanks, filled lots and farms supplied from our yard."
+              link={{ href: "/projects", label: "All projects" }}
+              className="mb-12 max-md:border-t max-md:border-border max-md:pt-16 md:mb-16"
+            />
+            <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-12" stagger={0.07}>
+              {recent.map((p, i) => {
+                const material = byMaterial(p.materialSlug)
+                return (
+                  <RevealItem
+                    key={p.slug}
+                    className={cn(i === 0 ? "md:col-span-7 md:row-span-2" : "md:col-span-5", "flex flex-col")}
+                  >
+                    <MediaCard
+                      href={`/projects#${p.slug}`}
+                      media={image(projectMedia(p.slug, 1))}
+                      alt={p.title}
+                      tone={material.tone}
+                      frameClassName={i === 0 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}
+                      title={p.title}
+                      description={`${p.quantity} of ${material.name.toLowerCase()}`}
+                      lines={1}
+                    />
+                  </RevealItem>
+                )
+              })}
+            </RevealGroup>
+          </div>
+        </section>
+      )}
 
       {/* Visit */}
       <section className="page-gutter page-width py-24 md:py-32">

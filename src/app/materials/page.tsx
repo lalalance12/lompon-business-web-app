@@ -4,6 +4,7 @@ import { bulkMaterials, sackMaterials } from "@/content/materials"
 import { delivery } from "@/content/delivery"
 import { PageIntro } from "@/components/shared/page-intro"
 import { SectionHeading } from "@/components/shared/section-heading"
+import { ClosingCall } from "@/components/shared/closing-call"
 import { RevealGroup } from "@/components/motion/reveal"
 import { BulkRow, SackPanel } from "@/components/materials/material-entries"
 import { SizeAxis, SizeScale } from "@/components/materials/size-scale"
@@ -77,7 +78,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* By the sack */}
-      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 bg-limewash py-24 md:py-32">
+      <section id="sacks" aria-labelledby="sacks-heading" className="scroll-mt-24 band py-24 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
             id="sacks-heading"
@@ -111,6 +112,8 @@ export default function MaterialsPage() {
           <DumpTruck tone="dark" />
         </div>
       </section>
+
+      <ClosingCall />
     </>
   )
 }
