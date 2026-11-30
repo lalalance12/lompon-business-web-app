@@ -3,7 +3,7 @@ import { Truck, Warehouse } from "lucide-react"
 import { image, video } from "@/lib/media"
 import { cn } from "@/lib/utils"
 import { site } from "@/content/site"
-import { hero, intro, journey, pricesTeaser, screening, usesSection, visitBand, waysToBuy } from "@/content/home"
+import { hero, intro, journey, pricesTeaser, screening, usesSection, visitBand } from "@/content/home"
 import { bulkMaterials, materials, sackMaterials } from "@/content/materials"
 import { formatPeso, formatRate, priceLabel, priceList, unitPrice } from "@/content/prices"
 import { useCases, jobMedia } from "@/content/uses"
@@ -40,14 +40,17 @@ export default function HomePage() {
   })
 
   const kiloFrom = Math.min(...Object.values(priceList.perKg))
-  const sackFrom = Math.min(...sackMaterials.map((m) => unitPrice(m.slug)?.amount ?? Infinity))
-  const buyFrom = { bulk: `From ${formatRate(kiloFrom)} per kg`, sack: `${formatPeso(sackFrom)} per sack` }
-  const buyLists = { bulk: bulkMaterials, sack: sackMaterials }
+  const kiloNames = bulkMaterials
+    .filter((m) => unitPrice(m.slug)?.unit === "kg")
+    .map((m) => m.name.toLowerCase())
+    .join(", ")
 
+  // One cell per way of buying (kilo, cubic metre, sack), then what every order gets
+  const sack = sackMaterials[0]
   const highlights = [
-    { label: "Limestone fines", value: formatRate(priceList.perKg["limestone-fines"]), unit: "per kg", href: "/prices#bulk" },
-    { label: "Crushed gravel", value: formatRate(priceList.perKg.gravel), unit: "per kg", href: "/prices#bulk" },
-    { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/prices#bulk" },
+    { label: "By the kilo", value: `From ${formatRate(kiloFrom)}`, unit: `per kg: ${kiloNames}`, href: "/materials#bulk" },
+    { label: "Boulders", value: formatPeso(priceList.perCubicMetre.boulders), unit: "per m³", href: "/materials#boulders" },
+    { label: sack.name, value: formatPeso(unitPrice(sack.slug)?.amount ?? 0), unit: `per ${sack.size}`, href: "/materials#sacks" },
     // The per-km truck fee reads best inside a whole quote, so the grid leads with what every order gets.
     { label: "Loading at the yard", value: "Free", unit: "delivery priced by distance", href: "/prices#delivery" },
   ]
@@ -121,7 +124,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* What it costs, straight after the intro: the first thing buyers look for */}
+      {/* What it costs and how to get it, straight after the intro: the first things buyers look for.
+          One band answers both, so the page stays short. */}
       <section id="prices" aria-labelledby="prices-heading" className="band scroll-mt-24 py-24 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
@@ -142,68 +146,34 @@ export default function HomePage() {
               </RevealItem>
             ))}
           </RevealGroup>
-          <Reveal className="mt-10 flex flex-wrap items-center gap-3">
+
+          {/* How to get it home */}
+          <RevealGroup as="div" className="mt-12 grid gap-8 sm:grid-cols-2" stagger={0.06}>
+            <RevealItem as="div" className="flex gap-4">
+              <Warehouse className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg">Pick up at the yard</h3>
+                <p className="mt-1 text-silt">Drive in during opening hours with your own truck or car. We load it for free.</p>
+              </div>
+            </RevealItem>
+            <RevealItem as="div" className="flex gap-4">
+              <Truck className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg">Delivery by dump truck</h3>
+                <p className="mt-1 text-silt">
+                  A separate service, paid apart from the limestone: {formatPeso(priceList.truck.feePerKm)} per km, up to {priceList.truck.cubicMetres} m³ a trip. Watch a load go from our yard to a site just below.
+                </p>
+              </div>
+            </RevealItem>
+          </RevealGroup>
+
+          <Reveal className="mt-12 flex flex-wrap items-center gap-3">
             <Link href="/prices#estimate" className={cta({ tone: "primary", size: "md" })}>
               Estimate my order
             </Link>
             <p className="text-sm text-silt">Prices updated {priceList.updated}. A general guide; we confirm before you pay.</p>
           </Reveal>
         </div>
-      </section>
-
-      {/* How to buy: collect or deliver, straight after the prices */}
-      <section id="buy" aria-labelledby="buy-heading" className="page-gutter page-width scroll-mt-24 py-24 md:py-32">
-        <SectionHeading
-          id="buy-heading"
-          title="How to buy"
-          body="Two ways to buy, two ways to get it home. Collect from the yard with your own truck, or book one of ours."
-          className="mb-12 md:mb-16"
-        />
-        <RevealGroup className="grid gap-x-6 gap-y-14 md:grid-cols-2" stagger={0.08}>
-          {waysToBuy.map((way) => (
-            <RevealItem key={way.title} className="flex">
-              <MediaCard
-                href={way.href}
-                media={image(way.media)}
-                alt={way.title}
-                tone={byMaterial(way.group === "bulk" ? "gravel" : "cooked-limestone").tone}
-                badge={buyFrom[way.group]}
-                title={way.title}
-                titleSize="h2"
-                description={way.body}
-                lines={2}
-                cta={way.cta}
-              >
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {buyLists[way.group].map((m) => (
-                    <li key={m.slug} className="rounded-full border border-border px-3 py-1 text-sm text-silt">
-                      {m.name}
-                    </li>
-                  ))}
-                </ul>
-              </MediaCard>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-
-        <RevealGroup as="div" className="mt-16 grid gap-4 border-t border-border pt-10 sm:grid-cols-2" stagger={0.06}>
-          <RevealItem as="div" className="flex gap-4">
-            <Warehouse className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
-            <div>
-              <h3 className="text-lg">Pick up at the yard</h3>
-              <p className="mt-1 text-silt">Drive in during opening hours. We load your truck for free.</p>
-            </div>
-          </RevealItem>
-          <RevealItem as="div" className="flex gap-4">
-            <Truck className="mt-1 size-6 shrink-0 text-ochre" aria-hidden="true" />
-            <div>
-              <h3 className="text-lg">Delivery by dump truck</h3>
-              <p className="mt-1 text-silt">
-                A separate service, paid apart from the limestone: {formatPeso(priceList.truck.feePerKm)} per km, up to {priceList.truck.cubicMetres} m³ a trip. Watch a load go from our yard to a site just below.
-              </p>
-            </div>
-          </RevealItem>
-        </RevealGroup>
       </section>
 
       {/* Scroll scene: a delivery from yard to site */}
@@ -215,19 +185,20 @@ export default function HomePage() {
         <UseCaseExplorer uses={explorerUses} />
       </section>
 
-      {/* Scroll scene: sorted by size */}
-      <div className="band">
+      {/* Scroll scene: sorted by size. Phones get one scene (the delivery journey) to keep the page short. */}
+      <div className="band max-md:hidden">
         <ScreeningScene title={screening.title} body={screening.body} decks={decks} />
       </div>
 
       {/* Projects */}
-      <section className="py-24 md:py-32">
+      {/* On phones the screening band above is hidden, so a rule marks the start instead */}
+      <section className="pb-24 max-md:pt-0 md:py-32">
         <div className="page-gutter page-width">
           <SectionHeading
             title="Recent jobs"
             body="Roads, riverbanks, filled lots and farms supplied from our yard."
             link={{ href: "/projects", label: "All projects" }}
-            className="mb-12 md:mb-16"
+            className="mb-12 max-md:border-t max-md:border-border max-md:pt-16 md:mb-16"
           />
           <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-12" stagger={0.07}>
             {recent.map((p, i) => {
