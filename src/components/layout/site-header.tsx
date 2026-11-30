@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import { Menu, Phone } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { nav, site } from "@/content/site"
+import { site, type NavItem } from "@/content/site"
 import { easeSnap, snapSpring } from "@/lib/motion"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { SocialLinks } from "@/components/shared/social-links"
@@ -15,7 +15,7 @@ import { Logo } from "./logo"
 /** Pages that open with full-bleed media; the header sits transparently over it. */
 const OVER_MEDIA_PATHS = ["/", "/about"]
 
-export function SiteHeader() {
+export function SiteHeader({ nav }: { nav: NavItem[] }) {
   const pathname = usePathname()
   const { scrollY } = useScroll()
   const [nearTop, setNearTop] = useState(true)

@@ -7,7 +7,8 @@ import { hero, intro, journey, pricesTeaser, screening, usesSection, visitBand }
 import { bulkMaterials, materials, sackMaterials } from "@/content/materials"
 import { formatPeso, formatRate, priceLabel, priceList, unitPrice } from "@/content/prices"
 import { useCases, jobMedia } from "@/content/uses"
-import { projectMedia, projects } from "@/content/projects"
+import { projectMedia } from "@/content/projects"
+import { readyProjects } from "@/lib/ready"
 import { Hero } from "@/components/home/hero"
 import { UseCaseExplorer } from "@/components/home/use-case-explorer"
 import { ScreeningScene } from "@/components/home/screening-scene"
@@ -55,7 +56,8 @@ export default function HomePage() {
     { label: "Loading at the yard", value: "Free", unit: "delivery priced by distance", href: "/prices#delivery" },
   ]
 
-  const recent = projects.slice(0, 3)
+  // Only jobs with real photos; the section is left out until there is one
+  const recent = readyProjects().slice(0, 3)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -192,38 +194,40 @@ export default function HomePage() {
 
       {/* Projects */}
       {/* On phones the screening band above is hidden, so a rule marks the start instead */}
-      <section className="pb-24 max-md:pt-0 md:py-32">
-        <div className="page-gutter page-width">
-          <SectionHeading
-            title="Recent jobs"
-            body="Roads, riverbanks, filled lots and farms supplied from our yard."
-            link={{ href: "/projects", label: "All projects" }}
-            className="mb-12 max-md:border-t max-md:border-border max-md:pt-16 md:mb-16"
-          />
-          <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-12" stagger={0.07}>
-            {recent.map((p, i) => {
-              const material = byMaterial(p.materialSlug)
-              return (
-                <RevealItem
-                  key={p.slug}
-                  className={cn(i === 0 ? "md:col-span-7 md:row-span-2" : "md:col-span-5", "flex flex-col")}
-                >
-                  <MediaCard
-                    href={`/projects#${p.slug}`}
-                    media={image(projectMedia(p.slug, 1))}
-                    alt={p.title}
-                    tone={material.tone}
-                    frameClassName={i === 0 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}
-                    title={p.title}
-                    description={`${p.quantity} of ${material.name.toLowerCase()}`}
-                    lines={1}
-                  />
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </div>
-      </section>
+      {recent.length > 0 && (
+        <section className="pb-24 max-md:pt-0 md:py-32">
+          <div className="page-gutter page-width">
+            <SectionHeading
+              title="Recent jobs"
+              body="Roads, riverbanks, filled lots and farms supplied from our yard."
+              link={{ href: "/projects", label: "All projects" }}
+              className="mb-12 max-md:border-t max-md:border-border max-md:pt-16 md:mb-16"
+            />
+            <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-12" stagger={0.07}>
+              {recent.map((p, i) => {
+                const material = byMaterial(p.materialSlug)
+                return (
+                  <RevealItem
+                    key={p.slug}
+                    className={cn(i === 0 ? "md:col-span-7 md:row-span-2" : "md:col-span-5", "flex flex-col")}
+                  >
+                    <MediaCard
+                      href={`/projects#${p.slug}`}
+                      media={image(projectMedia(p.slug, 1))}
+                      alt={p.title}
+                      tone={material.tone}
+                      frameClassName={i === 0 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}
+                      title={p.title}
+                      description={`${p.quantity} of ${material.name.toLowerCase()}`}
+                      lines={1}
+                    />
+                  </RevealItem>
+                )
+              })}
+            </RevealGroup>
+          </div>
+        </section>
+      )}
 
       {/* Visit */}
       <section className="page-gutter page-width py-24 md:py-32">

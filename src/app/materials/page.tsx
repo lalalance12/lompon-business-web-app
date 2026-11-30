@@ -4,6 +4,7 @@ import { bulkMaterials, sackMaterials } from "@/content/materials"
 import { delivery } from "@/content/delivery"
 import { PageIntro } from "@/components/shared/page-intro"
 import { SectionHeading } from "@/components/shared/section-heading"
+import { ClosingCall } from "@/components/shared/closing-call"
 import { RevealGroup } from "@/components/motion/reveal"
 import { BulkRow, SackPanel } from "@/components/materials/material-entries"
 import { SizeAxis, SizeScale } from "@/components/materials/size-scale"
@@ -111,6 +112,8 @@ export default function MaterialsPage() {
           <DumpTruck tone="dark" />
         </div>
       </section>
+
+      <ClosingCall />
     </>
   )
 }

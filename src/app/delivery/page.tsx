@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Check, MapPin } from "lucide-react"
 import { image, video } from "@/lib/media"
 import { delivery } from "@/content/delivery"
-import { site } from "@/content/site"
 import { formatPeso, priceList } from "@/content/prices"
 import { PageIntro } from "@/components/shared/page-intro"
 import { SectionHeading } from "@/components/shared/section-heading"
+import { ClosingCall } from "@/components/shared/closing-call"
 import { MediaFrame } from "@/components/media/media-frame"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { FulfilmentSwitch } from "@/components/delivery/fulfilment-switch"
-import { cta } from "@/lib/cta"
 
 export const metadata: Metadata = {
   title: "Dump-truck delivery across Mindanao",
@@ -112,25 +110,11 @@ export default function DeliveryPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="page-gutter page-width py-24 md:py-32">
-        <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="type-h2 max-w-[18ch]">Book a delivery or ask for a quote</h2>
-            <p className="type-lede mt-4 max-w-[48ch] text-silt">
-              Tell us the material, the amount and the address. We reply with the limestone price and the delivery fee, each on its own, and the earliest day.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/visit?delivery=1#inquiry" className={cta({ tone: "primary", size: "md" })}>
-              Request a delivery
-            </Link>
-            <a href={site.contact.phoneHref} className={cta({ tone: "outline", size: "md" })}>
-              Call {site.contact.phone}
-            </a>
-          </div>
-        </Reveal>
-      </section>
+      <ClosingCall
+        title="Book a delivery or ask for a quote"
+        body="Tell us the material, the amount and the address. We reply with the limestone price and the delivery fee, each on its own, and the earliest day."
+        action={{ href: "/visit?delivery=1#inquiry", label: "Request a delivery" }}
+      />
     </>
   )
 }

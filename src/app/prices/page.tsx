@@ -6,6 +6,7 @@ import { delivery } from "@/content/delivery"
 import { formatKg, formatPeso, formatRate, fullTruckPrice, priceList, unitName, unitPrice } from "@/content/prices"
 import { PageIntro } from "@/components/shared/page-intro"
 import { SectionHeading } from "@/components/shared/section-heading"
+import { ClosingCall } from "@/components/shared/closing-call"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Estimator } from "@/components/prices/estimator"
 import { cta } from "@/lib/cta"
@@ -233,6 +234,8 @@ export default function PricesPage() {
           </ul>
         </div>
       </section>
+
+      <ClosingCall />
     </>
   )
 }

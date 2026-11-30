@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Hanken_Grotesk, Marcellus } from "next/font/google"
-import { site } from "@/content/site"
+import { nav, site } from "@/content/site"
+import { readyProjects } from "@/lib/ready"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { Providers } from "@/components/layout/providers"
@@ -48,6 +49,8 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Projects joins the menus once at least one project has real photos
+  const menu = readyProjects().length > 0 ? [...nav] : nav.filter((item) => item.href !== "/projects")
   return (
     <html lang="en" className={`${marcellus.variable} ${hanken.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
@@ -58,11 +61,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Providers>
-          <SiteHeader />
+          <SiteHeader nav={menu} />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter nav={menu} />
         </Providers>
       </body>
     </html>

@@ -64,11 +64,14 @@ export const site = {
   ],
 } as const
 
+/** Main navigation. The layout drops Projects until a project is ready to show (lib/ready.ts). */
 export const nav = [
-  { label: "Kilos & sacks", href: "/materials" },
+  { label: "Materials", href: "/materials" },
   { label: "Prices", href: "/prices" },
   { label: "Delivery", href: "/delivery" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
   { label: "Visit", href: "/visit" },
 ] as const
+
+export type NavItem = (typeof nav)[number]
