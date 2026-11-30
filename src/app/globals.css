@@ -190,6 +190,22 @@
   }
 }
 
+/* A light section band. Limewash on chalk is a quiet step (about 1.1:1), so
+   the band also gets a hairline edge wherever it meets the chalk ground. Next
+   to a slate band, or at the foot of the page above the slate footer, the
+   colour change already marks the edge, so that hairline is dropped. */
+@utility band {
+  background-color: var(--limewash);
+  border-block: 1px solid var(--border);
+  .on-slate + & {
+    border-top-color: transparent;
+  }
+  &:last-child,
+  &:has(+ .on-slate) {
+    border-bottom-color: transparent;
+  }
+}
+
 /* Reduced-motion handling lives in src/lib/motion.ts (RESPECT_REDUCED_MOTION).
    To honour the system setting for CSS motion too, add a
    @media (prefers-reduced-motion: reduce) block here that shortens
