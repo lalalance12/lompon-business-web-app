@@ -8,7 +8,8 @@ export const site = {
   tagline: "From our quarry to your site, by the kilo.",
   description:
     "Limestone quarried in Manolo Fortich, Bukidnon. Sold by the kilo, the cubic metre and the sack, and delivered anywhere in Mindanao.",
-  url: "https://lompon-limestone.com",
+  /** The address Vercel serves (the bare domain redirects here). Search engines must see this one. */
+  url: "https://www.lompon-limestone.com",
   established: 2015,
 
   contact: {

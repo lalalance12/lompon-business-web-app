@@ -7,7 +7,8 @@ import { ProjectEntry } from "@/components/projects/project-entry"
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Roads, sea walls, lot filling, farms and buildings supplied from our yard.",
+  description: "Roads, sea walls, lot filling, farms and buildings supplied with limestone from our yard in Bukidnon.",
+  alternates: { canonical: "/projects" },
 }
 
 export default function ProjectsPage() {

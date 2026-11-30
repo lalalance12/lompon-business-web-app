@@ -56,7 +56,13 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": `${site.url}/#business`,
     name: site.name,
+    alternateName: site.shortName,
+    image: `${site.url}/opengraph-image`,
+    logo: `${site.url}/icon.svg`,
+    priceRange: "₱",
+    areaServed: { "@type": "Place", name: "Mindanao, Philippines" },
     description: site.description,
     url: site.url,
     telephone: site.contact.phone,
@@ -72,6 +78,12 @@ export default function HomePage() {
     geo: { "@type": "GeoCoordinates", latitude: site.locations[0].lat, longitude: site.locations[0].lng },
     hasMap: site.contact.directionsUrl,
     foundingDate: String(site.established),
+    sameAs: site.channels.filter((c) => c.key === "facebook" && c.href).map((c) => c.href),
+    makesOffer: [...bulkMaterials, ...sackMaterials].map((m) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Product", name: m.name, description: m.summary },
+      ...(unitPrice(m.slug) ? { price: unitPrice(m.slug)!.amount, priceCurrency: "PHP" } : {}),
+    })),
   }
 
   return (

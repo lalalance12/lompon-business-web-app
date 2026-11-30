@@ -13,8 +13,9 @@ import { FulfilmentSwitch } from "@/components/delivery/fulfilment-switch"
 import { cta } from "@/lib/cta"
 
 export const metadata: Metadata = {
-  title: "Delivery",
-  description: "Pick up at the yard with your own truck, or book our 20 m³ dump truck at ₱1,500 per km. Delivery is paid separately from the limestone.",
+  title: "Dump-truck delivery across Mindanao",
+  description: "Pick up at our yard in Manolo Fortich, Bukidnon, or book our 20 m³ dump truck at ₱1,500 per km, anywhere in Mindanao. Delivery is paid separately from the limestone.",
+  alternates: { canonical: "/delivery" },
 }
 
 export default function DeliveryPage() {

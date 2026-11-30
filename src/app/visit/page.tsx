@@ -11,8 +11,9 @@ import { cta } from "@/lib/cta"
 import { SocialLinks } from "@/components/shared/social-links"
 
 export const metadata: Metadata = {
-  title: "Visit the yard",
-  description: "Opening hours, directions, and how to order or book a dump-truck delivery.",
+  title: "Visit the yard in Manolo Fortich, Bukidnon",
+  description: "Zone 3, Lingion, Manolo Fortich, Bukidnon. Open 6:00 am to 6:00 pm, no appointment needed. Directions, phone, and how to order or book a delivery.",
+  alternates: { canonical: "/visit" },
 }
 
 export default function VisitPage() {

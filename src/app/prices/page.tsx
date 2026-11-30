@@ -11,8 +11,9 @@ import { Estimator } from "@/components/prices/estimator"
 import { cta } from "@/lib/cta"
 
 export const metadata: Metadata = {
-  title: "Price list",
-  description: "General prices for limestone by the kilo, boulders by the cubic metre, cooked limestone by the sack, and dump-truck delivery at ₱1,500 per km.",
+  title: "Limestone and gravel prices",
+  description: "Limestone and gravel from ₱1.00 per kg, boulders ₱400 per m³, cooked limestone ₱110 per 50 kg sack, and dump-truck delivery at ₱1,500 per km. Manolo Fortich, Bukidnon.",
+  alternates: { canonical: "/prices" },
 }
 
 const th = "py-3 pr-3 text-left text-sm font-normal text-silt sm:pr-6"
